@@ -22,6 +22,19 @@ test('rejects invalid employee identifiers before database access', async () => 
   assert.equal((await response.json()).error, 'Validation failed');
 });
 
+test('allows CORS preflight from the loopback IP frontend URL', async () => {
+  const response = await fetch(`${baseUrl}/projects`, {
+    method: 'OPTIONS',
+    headers: {
+      Origin: 'http://127.0.0.1:5173',
+      'Access-Control-Request-Method': 'GET',
+      'Access-Control-Request-Headers': 'content-type'
+    }
+  });
+  assert.equal(response.status, 204);
+  assert.equal(response.headers.get('access-control-allow-origin'), 'http://127.0.0.1:5173');
+});
+
 test('rejects project deadlines earlier than their start dates', async () => {
   const response = await fetch(`${baseUrl}/projects`, {
     method: 'POST',

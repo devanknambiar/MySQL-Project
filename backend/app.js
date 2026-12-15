@@ -10,7 +10,14 @@ import reportRoutes from './routes/reportRoutes.js';
 import errorHandler from './middleware/errorHandler.js';
 
 const app = express();
-app.use(cors({ origin: process.env.CLIENT_ORIGIN || 'http://localhost:5173' }));
+const clientOrigin = process.env.CLIENT_ORIGIN || 'http://localhost:5173';
+const clientOrigins = [clientOrigin];
+if (['http://localhost:5173', 'http://127.0.0.1:5173'].includes(clientOrigin)) {
+  clientOrigins.push(
+    clientOrigin === 'http://localhost:5173' ? 'http://127.0.0.1:5173' : 'http://localhost:5173'
+  );
+}
+app.use(cors({ origin: clientOrigins }));
 app.use(express.json({ limit: '1mb' }));
 
 app.get('/api/health', async (req, res, next) => {

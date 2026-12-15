@@ -59,6 +59,8 @@ Open PowerShell at the project root (`E:\mysqlproject`).
    DB_CONNECTION_LIMIT=10
    ```
 
+   MySQL public-key retrieval is enabled only for loopback hosts (`localhost`, `127.0.0.1`, or `::1`). For a remote MySQL server, configure TLS or a trusted server public key.
+
    If your local MySQL account has no password, leave `DB_PASSWORD` empty. No third-party access key is needed.
 
 2. From the backend directory, run the initialization script:
@@ -96,7 +98,7 @@ npm install
 npm run dev
 ```
 
-Open the Vite URL printed in the frontend terminal (normally `http://localhost:5173`). The frontend API URL is configured in the ignored `frontend/.env.local` file; its example is `frontend/.env.example`.
+Open the Vite URL printed in the frontend terminal (normally `http://127.0.0.1:5173`). The API allows both `localhost:5173` and `127.0.0.1:5173` for local development. The frontend API URL is configured in the ignored `frontend/.env.local` file; its example is `frontend/.env.example`.
 
 The API listens at `http://localhost:5000`. Check `http://localhost:5000/api/health` for database connectivity. The API returns an explicit connection error if MySQL is not reachable or configured.
 
